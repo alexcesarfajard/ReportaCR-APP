@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="usuario-info">
+    <div class="avatar">
+      👤
+    </div>
+    <span id="usuarioNombre"></span>
+  </div>
+
+  <button class="btn-nav logout" onclick="logout()">
+    🚪 Cerrar sesión
+  </button>
+</header>
+
+
+<h2>Panel Funcionario</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Descripción</th>
+      <th>Estado</th>
+      <th>Prioridad</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody id="tablaReportes"></tbody>
+</table>
+
+<!-- modal estado de un reporte -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Cambiar estado</h3>
+
+    <select id="nuevoEstado">
+      <option value="nuevo">Nuevo</option>
+      <option value="en_proceso">En proceso</option>
+      <option value="cerrado">Cerrado</option>
+    </select>
+
+    <textarea id="nota" placeholder="Nota del funcionario"></textarea>
+
+    <div class="modal-actions">
+      <button onclick="guardarEstado()">Guardar</button>
+      <button onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/panelFuncionario.js"></script>
+</body>
+</html>
+
+
+

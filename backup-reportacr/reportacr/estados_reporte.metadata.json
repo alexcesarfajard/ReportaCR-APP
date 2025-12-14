@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"reporteId":{"$numberInt":"1"},"fecha":{"$numberInt":"-1"}},"name":"reporteId_1_fecha_-1"}],"uuid":"449f715000a2425d88a38121a3a92f7c","collectionName":"estados_reporte","type":"collection"}

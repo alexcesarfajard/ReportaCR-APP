@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ReportaCR</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+  <h1>ReportaCR</h1>
+</header>
+
+<main class="login-container">
+
+  <section class="info">
+    <h2>¿Qué es ReportaCR?</h2>
+    <p>
+      ReportaCR es una plataforma ciudadana que permite reportar
+      huecos, daños y problemas en la infraestructura pública,
+      facilitando la comunicación entre ciudadanos y autoridades.
+    </p>
+    <p>
+      Cada reporte puede ser seguido en tiempo real hasta su resolución.
+    </p>
+  </section>
+
+  <section class="login-box">
+    <h2>Iniciar sesión</h2>
+
+    <div id="errorMsg" class="error-msg" style="display:none;">
+      Credenciales incorrectas. Verifique su correo y contraseña.
+    </div>
+
+    <form action="/api/auth/login" method="POST">
+      <input name="email" type="email" placeholder="Correo electrónico" required>
+      <input name="password" type="password" placeholder="Contraseña" required>
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <hr>
+
+    <p>¿No tienes cuenta?</p>
+    <a href="/registro.html" class="btn-secundario">Registrarse como ciudadano</a>
+  </section>
+
+</main>
+
+<footer class="main-footer">
+  © 2025 ReportaCR - Todos los derechos reservados - Grupo 5
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get('error') === 'credenciales') {
+    document.getElementById('errorMsg').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
+
+

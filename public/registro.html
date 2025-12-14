@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro - ReportaCR</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="main-header">
+  <h1>ReportaCR</h1>
+</header>
+
+<main class="login-container">
+
+  <section class="login-box">
+    <h2>Registro de ciudadano</h2>
+
+    <form action="/api/auth/register" method="POST">
+      <input id="cedula" name="cedula" placeholder="Cédula" required onkeyup="consultarNombre()">
+      <input id="nombre" name="nombre" placeholder="Nombre completo" required readonly>
+      <input name="email" type="email" placeholder="Correo electrónico" required>
+      <input name="password" type="password" placeholder="Contraseña" required>
+
+      <input type="hidden" name="rolId" value="693dd41491798d6e0adc1256">
+
+      <button type="submit">Crear cuenta</button>
+    </form>
+
+
+    <a href="/" class="btn-secundario">Volver al login</a>
+  </section>
+
+</main>
+
+<footer class="main-footer">
+  © 2025 ReportaCR - Todos los derechos reservados
+</footer>
+
+</body>
+</html>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+
+  function consultarNombre(){
+
+    let cedula = $("#cedula").val();
+    $("#nombre").val("");
+
+    if (cedula.length >= 9){
+
+      $.ajax({
+        type: 'GET',
+        url: "https://apis.gometa.org/cedulas/"+ cedula,
+        dataType: 'JSON',
+        success: function(result){
+          $("#nombre").val(result.nombre);
+        }
+      });
+
+    }
+
+  }
+
+</script>

@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"coordenadas":"2dsphere"},"name":"coordenadas_2dsphere","2dsphereIndexVersion":{"$numberInt":"3"}}],"uuid":"9e63ffe9a37c4477bfa548e49152bfa9","collectionName":"ubicaciones","type":"collection"}

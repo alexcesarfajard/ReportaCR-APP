@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="usuario-info">
+    <div class="avatar">
+      👤
+    </div>
+    <span id="usuarioNombre"></span>
+  </div>
+
+  <button class="btn-nav logout" onclick="logout()">
+    🚪 Cerrar sesión
+  </button>
+</header>
+
+
+<h2>Panel Ciudadano</h2>
+
+<a href="/reportar.html" class="btn-nuevo">
+  <span class="icono">➕</span>
+  Nuevo reporte
+</a>
+
+
+<h3>Mis reportes</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Descripción</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody id="tablaReportes"></tbody>
+</table>
+
+<!-- Modal seguimiento -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Seguimiento del reporte</h3>
+    <div id="modalEstados"></div>
+    <button onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<script src="/js/panelCiudadano.js"></script>
+</body>
+</html>
+

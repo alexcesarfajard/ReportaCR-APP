@@ -1,0 +1,29 @@
+<h2>Gestión de Reporte</h2>
+
+<select id="estado">
+  <option value="visto">Visto</option>
+  <option value="en_proceso">En proceso</option>
+  <option value="cerrado">Cerrado</option>
+</select>
+
+<textarea id="nota" placeholder="Nota"></textarea>
+
+<button onclick="actualizar()">Actualizar</button>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const reporteId = params.get('id');
+
+function actualizar() {
+  fetch('/api/reportes/estado', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      reporteId,
+      estado: document.getElementById('estado').value,
+      nota: document.getElementById('nota').value,
+      usuarioId: 'FUNCIONARIO_ID'
+    })
+  }).then(() => alert('Estado actualizado'));
+}
+</script>

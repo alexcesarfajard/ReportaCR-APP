@@ -1,0 +1,24 @@
+<h2>Seguimiento del Reporte</h2>
+<ul id="historial"></ul>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const reporteId = params.get('id');
+
+fetch(`/api/reportes/${reporteId}/estados`)
+  .then(res => res.json())
+  .then(data => {
+    const ul = document.getElementById('historial');
+
+    data.forEach(h => {
+      ul.innerHTML += `
+        <li>
+          <strong>${h.estado}</strong> –
+          ${new Date(h.fecha).toLocaleString()}<br>
+          <em>${h.nota || ''}</em>
+        </li>
+      `;
+    });
+  });
+</script>
+
